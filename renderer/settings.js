@@ -163,6 +163,7 @@ $('label').addEventListener('input', e => api.setSettings({ label: e.target.valu
 $('sound').addEventListener('change', e => api.setSettings({ sound: e.target.checked }))
 $('click-sound').addEventListener('change', e => api.setSettings({ clickSound: e.target.checked }))
 $('notify').addEventListener('change', e => api.setSettings({ notify: e.target.checked }))
+$('ask-note').addEventListener('change', e => api.setSettings({ askNote: e.target.checked }))
 $('idle-fade').addEventListener('change', e => api.setSettings({ idleFade: e.target.checked }))
 $('open-history').addEventListener('click', () => api.openHistory())
 
@@ -209,6 +210,7 @@ function apply (s) {
   $('sound').checked = !!s.sound
   $('click-sound').checked = !!s.clickSound
   $('notify').checked = !!s.notify
+  $('ask-note').checked = !!s.askNote
   $('idle-fade').checked = !!s.idleFade
 
   for (const [id, labelId, value] of [['opacity', 'opacity-label', s.opacity],

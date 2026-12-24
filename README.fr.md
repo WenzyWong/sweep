@@ -14,6 +14,7 @@ un secteur coloré revient vers zéro, et le cadran clignote quand le temps est 
 - Réglez la durée en faisant tourner le cadran ou en saisissant les minutes (1–60)
 - Chaque séance terminée est enregistrée ; l'historique montre les anneaux du jour et les 30 derniers jours. Une séance interrompue par une fermeture ou un plantage est proposée à l'enregistrement au lancement suivant. La séance en cours y figure aussi, avec le temps déjà écoulé (ce qui reste au cadran n'est pas compté)
 - Fini plus tôt ? Maintenez le bouton démarrer / pause pour terminer la séance et n'enregistrer que les minutes écoulées (moins d'une minute n'est pas enregistrée)
+- Après chaque séance enregistrée, une petite fenêtre demande ce que vous avez fait ; une tâche qui s'étend sur plusieurs séances se choisit sans être ressaisie. Toutes les notes figurent sous les 30 derniers jours dans l'historique, où un clic sur une note ou un anneau permet de la modifier. Désactivable dans les réglages
 - Opacité réglable séparément pendant une séance et au repos ; le survol la ramène toujours à l'opacité pleine
 - Les boutons cliquent, la remise à zéro balaie, et une note douce marque la fin
 - Chinois traditionnel, chinois simplifié, japonais, anglais et français, choisis d'après la langue du système au premier lancement
@@ -79,7 +80,8 @@ renderer/
   app.js             câblage : glissement, détection de zone, rendu, fin de séance
   settings.html/js   la fenêtre de réglages
   history.html/js    la fenêtre d'historique
-  panel.css          style partagé par les deux fenêtres auxiliaires
+  note.html/js       la fenêtre de notes
+  panel.css          style partagé par les fenêtres auxiliaires
 tools/shot.js        outil de développement : rend une page en PNG pour vérifier l'apparence
 ```
 

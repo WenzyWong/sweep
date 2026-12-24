@@ -12,6 +12,7 @@ const STRINGS = {
     'app.name': 'Sweep',
     'win.settings': 'Sweep — 設定',
     'win.history': 'Sweep — 紀錄',
+    'win.note': 'Sweep — 筆記',
 
     'btn.start': '開始', 'btn.pause': '暫停', 'btn.reset': '重置',
     'tip.knobHint': '雙擊重置',
@@ -52,6 +53,7 @@ const STRINGS = {
     'alert.sound': '提示音', 'alert.soundHint': '結束時輕響一聲',
     'alert.click': '按鍵音', 'alert.clickHint': '按下按鈕時的咔嗒聲，重置另有一聲掃過的音',
     'alert.notify': '系統通知', 'alert.notifyHint': '被全螢幕視窗蓋住時也看得到',
+    'alert.note': '結束後記筆記', 'alert.noteHint': '每輪記錄後詢問做了什麼，可直接選用先前的項目',
     'open.history': '開啟紀錄視窗',
 
     'nav.prev': '前一天', 'nav.next': '後一天', 'nav.today': '今天',
@@ -59,6 +61,8 @@ const STRINGS = {
     'empty.1': '這天還沒有完成的倒數。', 'empty.2': '走完一輪就會在這裡留下一枚圓環。',
     'live': '進行中　·　已走 {t}', 'live.paused': '已暫停　·　已走 {t}', 'partial': '提前結束',
     'heat.title': '近 30 天',
+    'notes.title': '筆記', 'notes.empty': '還沒有筆記。點一下圓環就能為那一輪補上。',
+    'note.placeholder': '做了什麼？按 Enter 加入', 'note.skip': '略過', 'note.save': '儲存',
     'unit.min': '{m} 分鐘'
   },
 
@@ -66,6 +70,7 @@ const STRINGS = {
     'app.name': 'Sweep',
     'win.settings': 'Sweep — 设置',
     'win.history': 'Sweep — 记录',
+    'win.note': 'Sweep — 笔记',
 
     'btn.start': '开始', 'btn.pause': '暂停', 'btn.reset': '重置',
     'tip.knobHint': '双击重置',
@@ -106,6 +111,7 @@ const STRINGS = {
     'alert.sound': '提示音', 'alert.soundHint': '结束时轻响一声',
     'alert.click': '按键音', 'alert.clickHint': '按下按钮时的咔嗒声，重置另有一声扫过的音',
     'alert.notify': '系统通知', 'alert.notifyHint': '被全屏窗口盖住时也看得到',
+    'alert.note': '结束后记笔记', 'alert.noteHint': '每轮记录后询问做了什么，可直接选用之前的项目',
     'open.history': '打开记录窗口',
 
     'nav.prev': '前一天', 'nav.next': '后一天', 'nav.today': '今天',
@@ -113,6 +119,8 @@ const STRINGS = {
     'empty.1': '这天还没有完成的倒计时。', 'empty.2': '走完一轮就会在这里留下一枚圆环。',
     'live': '进行中　·　已走 {t}', 'live.paused': '已暂停　·　已走 {t}', 'partial': '提前结束',
     'heat.title': '近 30 天',
+    'notes.title': '笔记', 'notes.empty': '还没有笔记。点一下圆环就能为那一轮补上。',
+    'note.placeholder': '做了什么？按 Enter 添加', 'note.skip': '跳过', 'note.save': '保存',
     'unit.min': '{m} 分钟'
   },
 
@@ -120,6 +128,7 @@ const STRINGS = {
     'app.name': 'Sweep',
     'win.settings': 'Sweep — 設定',
     'win.history': 'Sweep — 記録',
+    'win.note': 'Sweep — メモ',
 
     'btn.start': '開始', 'btn.pause': '一時停止', 'btn.reset': 'リセット',
     'tip.knobHint': 'ダブルクリックでリセット',
@@ -160,6 +169,7 @@ const STRINGS = {
     'alert.sound': '通知音', 'alert.soundHint': '終了時に一度だけ柔らかく鳴ります',
     'alert.click': 'ボタン音', 'alert.clickHint': 'ボタンを押したときのカチッという音。リセットだけは払うような音になります',
     'alert.notify': 'システム通知', 'alert.notifyHint': '全画面ウインドウに隠れていても届きます',
+    'alert.note': '終了後にメモ', 'alert.noteHint': '記録のたびに何をしたか尋ねます。以前の項目から選ぶこともできます',
     'open.history': '記録ウインドウを開く',
 
     'nav.prev': '前の日', 'nav.next': '次の日', 'nav.today': '今日',
@@ -167,6 +177,8 @@ const STRINGS = {
     'empty.1': 'この日はまだ完了したカウントダウンがありません。', 'empty.2': '一巡すると、ここにリングが残ります。',
     'live': '計測中　·　経過 {t}', 'live.paused': '一時停止中　·　経過 {t}', 'partial': '途中で終了',
     'heat.title': '直近 30 日',
+    'notes.title': 'メモ', 'notes.empty': 'メモはまだありません。リングをクリックすると、その回にメモを付けられます。',
+    'note.placeholder': '何をしましたか？ Enter で追加', 'note.skip': 'スキップ', 'note.save': '保存',
     'unit.min': '{m} 分'
   },
 
@@ -174,6 +186,7 @@ const STRINGS = {
     'app.name': 'Sweep',
     'win.settings': 'Sweep — Settings',
     'win.history': 'Sweep — History',
+    'win.note': 'Sweep — Notes',
 
     'btn.start': 'Start', 'btn.pause': 'Pause', 'btn.reset': 'Reset',
     'tip.knobHint': 'Double-click to reset',
@@ -214,6 +227,7 @@ const STRINGS = {
     'alert.sound': 'Chime', 'alert.soundHint': 'One soft note when the countdown ends',
     'alert.click': 'Button clicks', 'alert.clickHint': 'A dry click on press; reset gets a wind-back sweep',
     'alert.notify': 'System notification', 'alert.notifyHint': 'Reaches you even behind a fullscreen window',
+    'alert.note': 'Ask for notes', 'alert.noteHint': 'After each logged run, asks what you did; earlier tasks can be picked again',
     'open.history': 'Open history window',
 
     'nav.prev': 'Previous day', 'nav.next': 'Next day', 'nav.today': 'Today',
@@ -222,6 +236,8 @@ const STRINGS = {
     'empty.1': 'No finished countdowns on this day.', 'empty.2': 'Complete one and a ring appears here.',
     'live': 'In progress  ·  {t} so far', 'live.paused': 'Paused  ·  {t} so far', 'partial': 'ended early',
     'heat.title': 'Last 30 days',
+    'notes.title': 'Notes', 'notes.empty': 'No notes yet. Click a ring to add one to that session.',
+    'note.placeholder': 'What did you do? Enter adds it', 'note.skip': 'Skip', 'note.save': 'Save',
     'unit.min': '{m} min'
   },
 
@@ -229,6 +245,7 @@ const STRINGS = {
     'app.name': 'Sweep',
     'win.settings': 'Sweep — Réglages',
     'win.history': 'Sweep — Historique',
+    'win.note': 'Sweep — Notes',
 
     'btn.start': 'Démarrer', 'btn.pause': 'Pause', 'btn.reset': 'Remettre à zéro',
     'tip.knobHint': 'Double-clic : remise à zéro',
@@ -269,6 +286,7 @@ const STRINGS = {
     'alert.sound': 'Carillon', 'alert.soundHint': 'Une note douce à la fin',
     'alert.click': 'Clic des boutons', 'alert.clickHint': "Un clic sec à la pression ; la remise à zéro a un son de rembobinage",
     'alert.notify': 'Notification système', 'alert.notifyHint': 'Vous atteint même derrière une fenêtre plein écran',
+    'alert.note': 'Demander des notes', 'alert.noteHint': 'Après chaque séance enregistrée, demande ce que vous avez fait ; les tâches précédentes restent proposées',
     'open.history': 'Ouvrir l’historique',
 
     'nav.prev': 'Jour précédent', 'nav.next': 'Jour suivant', 'nav.today': 'Aujourd’hui',
@@ -277,6 +295,8 @@ const STRINGS = {
     'empty.1': 'Aucun compte à rebours terminé ce jour-là.', 'empty.2': 'Terminez-en un et un anneau apparaîtra ici.',
     'live': 'En cours  ·  {t} écoulées', 'live.paused': 'En pause  ·  {t} écoulées', 'partial': 'terminée plus tôt',
     'heat.title': '30 derniers jours',
+    'notes.title': 'Notes', 'notes.empty': 'Aucune note. Cliquez sur un anneau pour annoter cette séance.',
+    'note.placeholder': 'Qu’avez-vous fait ? Entrée pour ajouter', 'note.skip': 'Passer', 'note.save': 'Enregistrer',
     'unit.min': '{m} min'
   }
 }

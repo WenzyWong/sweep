@@ -22,6 +22,7 @@ const DEFAULTS = {
   sound: true,
   clickSound: true,
   notify: true,
+  askNote: true,           // ask what was done whenever a run is logged
   idleFade: true,
   opacity: 1,
   idleOpacity: 0.4,
@@ -97,6 +98,7 @@ function persistSettings () {
 let timerWin = null
 let settingsWin = null
 let historyWin = null
+let noteWin = null
 
 // The tooltip sits above the widget rather than over the dial, so the window
 // carries a taller transparent strip on top than it does anywhere else.
@@ -181,8 +183,9 @@ function createAuxWindow (ref, file, opts) {
   const win = new BrowserWindow({
     width: opts.width,
     height: opts.height,
+    ...opts.position,
     minWidth: opts.minWidth || opts.width,
-    minHeight: 360,
+    minHeight: opts.minHeight || 360,
     title: opts.title,
     autoHideMenuBar: true,
     ...(IS_MAC
@@ -197,6 +200,7 @@ function createAuxWindow (ref, file, opts) {
   })
   win.loadFile(path.join(__dirname, 'renderer', file))
   win.once('ready-to-show', () => {
+    if (opts.inactive) { win.showInactive(); return }
     if (IS_MAC) app.focus({ steal: true })   // an accessory app has to ask for focus
     win.show()
   })
@@ -219,6 +223,80 @@ function openHistory () {
   })
   historyWin.on('closed', () => { historyWin = null })
 }
+
+// ---------------------------------------------------------------- notes
+const NOTE_SIZE = { width: 340, height: 340 }
+let noteFor = null        // { key, t } of the session the note window is about
+
+function findSession ({ key, t }) {
+  return (history[key] || []).find(s => s.t === t)
+}
+
+// Every task noted so far, most recently used first, so that one carried over
+// from an earlier run can be picked rather than typed again.
+function recentTasks (limit = 200) {
+  const seen = new Set()
+  for (const key of Object.keys(history).sort().reverse()) {
+    for (const s of [...history[key]].reverse()) {
+      for (const task of s.n || []) seen.add(task)
+      if (seen.size >= limit) return [...seen]
+    }
+  }
+  return [...seen]
+}
+
+function noteTarget () {
+  const s = noteFor && findSession(noteFor)
+  return s ? { ...noteFor, m: s.m, tasks: s.n || [], recent: recentTasks() } : null
+}
+
+// Beside the floating timer, on whichever side has room, so that neither
+// covers the other. In the menu bar there is nothing to sit beside.
+function notePosition () {
+  if (settings.menuBar || !timerWin || timerWin.isDestroyed()) return {}
+  const b = timerWin.getBounds()
+  const area = screen.getDisplayMatching(b).workArea
+  const right = b.x + b.width
+  const x = right + NOTE_SIZE.width <= area.x + area.width ? right : b.x - NOTE_SIZE.width
+  const y = Math.min(Math.max(b.y, area.y), area.y + area.height - NOTE_SIZE.height)
+  return { x: Math.max(x, area.x), y }
+}
+
+// `inactive` is for a run ending by itself: the window appears but leaves the
+// keyboard with whatever is being typed into at that moment.
+function openNote (key, at, inactive) {
+  if (!findSession({ key, t: at })) return
+  noteFor = { key, t: at }
+  if (noteWin && !noteWin.isDestroyed()) {
+    noteWin.webContents.send('note:target', noteTarget())
+    if (inactive) noteWin.showInactive()
+    else {
+      noteWin.show()
+      noteWin.focus()
+    }
+    return
+  }
+  noteWin = createAuxWindow(null, 'note.html', {
+    ...NOTE_SIZE, minHeight: 240, position: notePosition(), inactive, title: t(settings.lang, 'win.note')
+  })
+  // like the timer, it has to be seen over a fullscreen app
+  noteWin.setAlwaysOnTop(true, 'screen-saver')
+  if (IS_MAC) noteWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true })
+  noteWin.on('closed', () => { noteWin = null })
+}
+
+ipcMain.handle('note:get', noteTarget)
+ipcMain.on('note:open', (_e, { key, t }) => openNote(key, t))
+
+ipcMain.handle('note:save', (_e, { key, t, tasks }) => {
+  const s = findSession({ key, t })
+  if (!s) return
+  // n holds the tasks noted for a run; absent when there are none
+  if (tasks.length) s.n = tasks
+  else delete s.n
+  writeJSON(historyFile, history)
+  broadcast('history:changed', history)
+})
 
 function broadcast (channel, payload) {
   for (const w of BrowserWindow.getAllWindows()) {
@@ -304,6 +382,7 @@ ipcMain.handle('history:add', (_e, { minutes, partial }) => {
   history[key].push(partial ? { t: now, m: minutes, p: 1 } : { t: now, m: minutes })
   writeJSON(historyFile, history)
   broadcast('history:changed', history)
+  if (settings.askNote) openNote(key, now, true)
   return history
 })
 
@@ -330,6 +409,7 @@ ipcMain.handle('run:recover', (_e, accept) => {
   history[key].sort((a, b) => a.t - b.t)
   writeJSON(historyFile, history)
   broadcast('history:changed', history)
+  if (settings.askNote) openNote(key, pending.endAt, true)
   return history
 })
 
@@ -434,6 +514,7 @@ function applyLanguage () {
   ]))
   if (settingsWin && !settingsWin.isDestroyed()) settingsWin.setTitle(L('win.settings'))
   if (historyWin && !historyWin.isDestroyed()) historyWin.setTitle(L('win.history'))
+  if (noteWin && !noteWin.isDestroyed()) noteWin.setTitle(L('win.note'))
 }
 
 // ---------------------------------------------------------------- menu bar

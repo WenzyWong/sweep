@@ -11,6 +11,11 @@ contextBridge.exposeInMainWorld('api', {
   addSession: (minutes, partial) => ipcRenderer.invoke('history:add', { minutes, partial: !!partial }),
   onHistoryChanged: cb => ipcRenderer.on('history:changed', (_e, h) => cb(h)),
 
+  openNote: (key, t) => ipcRenderer.send('note:open', { key, t }),
+  getNoteTarget: () => ipcRenderer.invoke('note:get'),
+  onNoteTarget: cb => ipcRenderer.on('note:target', (_e, tg) => cb(tg)),
+  saveNote: (key, t, tasks) => ipcRenderer.invoke('note:save', { key, t, tasks }),
+
   previewScheme: scheme => ipcRenderer.send('preview:scheme', scheme),
   onPreviewScheme: cb => ipcRenderer.on('preview:scheme', (_e, s) => cb(s)),
 

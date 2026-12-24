@@ -14,6 +14,7 @@ a colour sector sweeps back to zero, and the face flashes when time is up.
 - Set the time by dragging the dial or by typing minutes (1–60)
 - Every completed run is logged; the history window shows the day's rings and the last 30 days. A run cut short by a quit or a crash is offered for logging on the next launch. The run in progress shows there too, with the time it has run so far (what is still on the clock is not counted)
 - Done early? Hold the start / pause button to end the run and log only the minutes that have run (under a minute is not logged)
+- After each logged run a small window asks what you worked on; a task that spans several runs can be picked instead of typed again. All notes are listed under the last 30 days in the history window, where clicking a note or a ring edits it. It can be turned off in Settings
 - Adjustable opacity, set separately for running and idle; hovering always brings it back to solid
 - Buttons click, reset sweeps, and a soft note marks the end
 - Traditional Chinese, Simplified Chinese, Japanese, English and French, picked up from the system locale on first launch
@@ -79,7 +80,8 @@ renderer/
   app.js             wiring: dragging, hit-testing, rendering, finishing
   settings.html/js   the settings window
   history.html/js    the history window
-  panel.css          shared style for both auxiliary windows
+  note.html/js       the note window
+  panel.css          shared style for the auxiliary windows
 tools/shot.js        dev-only: renders a page to a PNG for visual checks
 ```
 

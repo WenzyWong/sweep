@@ -32,6 +32,10 @@ function clockTime (ts) {
   return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(ts))
 }
 
+function esc (text) {
+  return text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+}
+
 // A single session, drawn as a donut whose arc covers minutes out of 60.
 function ringSVG (minutes, color, track) {
   const r = 14
@@ -101,7 +105,8 @@ function render () {
   $('empty').hidden = sessions.length > 0 || showLive
   $('rings').innerHTML = sessions.map(s => {
     const note = s.p ? `　${L('partial')}` : ''
-    return `<div class="ring${s.p ? ' partial' : ''}" title="${clockTime(s.t)}　${L('unit.min', { m: s.m })}${note}">
+    const tasks = (s.n || []).map(task => '\n' + esc(task)).join('')
+    return `<div class="ring${s.p ? ' partial' : ''}" data-t="${s.t}" title="${clockTime(s.t)}　${L('unit.min', { m: s.m })}${note}${tasks}">
       ${ringSVG(s.m, scheme.sector, 'rgba(128,128,128,.18)')}
       <span class="mins">${s.m}</span>
     </div>`
@@ -125,6 +130,32 @@ function renderHeat (color) {
   }).join('')
 }
 
+// Every note there is, newest first, under the day it belongs to. Kept out of
+// render(), which runs once a second while a countdown is going.
+function renderNotes () {
+  if (!settings) return
+  const html = Object.keys(history).sort().reverse().map(key => {
+    const noted = history[key].filter(s => s.n && s.n.length).reverse()
+    if (!noted.length) return ''
+    return `<h3>${prettyDate(key)}</h3>` + noted.map(s => `
+      <button class="note" data-key="${key}" data-t="${s.t}">
+        <span class="when">${clockTime(s.t)}　${L('unit.min', { m: s.m })}</span>
+        <span class="tasks">${s.n.map(task => `<span>${esc(task)}</span>`).join('')}</span>
+      </button>`).join('')
+  }).join('')
+  $('notes').innerHTML = html
+  $('notes-empty').hidden = !!html
+}
+
+$('notes').addEventListener('click', e => {
+  const row = e.target.closest('.note')
+  if (row) api.openNote(row.dataset.key, Number(row.dataset.t))
+})
+$('rings').addEventListener('click', e => {
+  const ring = e.target.closest('.ring[data-t]')
+  if (ring) api.openNote(selected, Number(ring.dataset.t))
+})
+
 $('prev').addEventListener('click', () => { selected = shiftDay(selected, -1); render() })
 $('next').addEventListener('click', () => {
   if (selected < todayKey()) { selected = shiftDay(selected, 1); render() }
@@ -143,12 +174,13 @@ function setLive (s) {
   render()
 }
 
-api.onHistoryChanged(h => { history = h; render() })
+api.onHistoryChanged(h => { history = h; render(); renderNotes() })
 api.onTimerLive(setLive)
-api.onSettingsChanged(s => { settings = s; render() })
+api.onSettingsChanged(s => { settings = s; render(); renderNotes() })
 
 Promise.all([api.getHistory(), api.getSettings(), api.getTimerState()]).then(([h, s, run]) => {
   history = h
   settings = s
   setLive(run)
+  renderNotes()
 })
