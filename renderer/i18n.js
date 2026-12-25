@@ -36,6 +36,7 @@ const STRINGS = {
     'settings.title': '設定',
     'sec.schemes': '配色方案', 'sec.custom': '自訂配色', 'sec.appearance': '外觀',
     'sec.faceText': '盤面文字', 'sec.alert': '結束提醒', 'sec.language': '語言',
+    'sec.timeZone': '時區', 'timeZone.system': '跟隨系統（{z}）', 'timeZone.hint': '決定紀錄歸入哪一天，以及顯示的時刻',
     'color.body': '機身', 'color.sector': '扇區', 'color.knob': '旋鈕', 'color.btn': '頂部按鈕',
     'scheme.name': '配色名稱', 'scheme.save': '儲存為新配色',
     'scheme.defaultName': '我的配色', 'scheme.delete': '刪除',
@@ -94,6 +95,7 @@ const STRINGS = {
     'settings.title': '设置',
     'sec.schemes': '配色方案', 'sec.custom': '自定义配色', 'sec.appearance': '外观',
     'sec.faceText': '盘面文字', 'sec.alert': '结束提醒', 'sec.language': '语言',
+    'sec.timeZone': '时区', 'timeZone.system': '跟随系统（{z}）', 'timeZone.hint': '决定记录归入哪一天，以及显示的时刻',
     'color.body': '机身', 'color.sector': '扇区', 'color.knob': '旋钮', 'color.btn': '顶部按钮',
     'scheme.name': '配色名称', 'scheme.save': '保存为新配色',
     'scheme.defaultName': '我的配色', 'scheme.delete': '删除',
@@ -152,6 +154,7 @@ const STRINGS = {
     'settings.title': '設定',
     'sec.schemes': 'カラーパターン', 'sec.custom': 'カスタムカラー', 'sec.appearance': '外観',
     'sec.faceText': '文字盤のテキスト', 'sec.alert': '終了時の通知', 'sec.language': '言語',
+    'sec.timeZone': 'タイムゾーン', 'timeZone.system': 'システムに従う（{z}）', 'timeZone.hint': '記録がどの日に入るかと、表示される時刻に使います',
     'color.body': '本体', 'color.sector': '扇形', 'color.knob': 'つまみ', 'color.btn': '上部ボタン',
     'scheme.name': 'カラー名', 'scheme.save': '新規保存',
     'scheme.defaultName': 'マイカラー', 'scheme.delete': '削除',
@@ -210,6 +213,7 @@ const STRINGS = {
     'settings.title': 'Settings',
     'sec.schemes': 'Colourways', 'sec.custom': 'Custom colours', 'sec.appearance': 'Appearance',
     'sec.faceText': 'Dial text', 'sec.alert': 'When time is up', 'sec.language': 'Language',
+    'sec.timeZone': 'Time zone', 'timeZone.system': 'Same as system ({z})', 'timeZone.hint': 'Sets which day a run is logged under, and the times shown',
     'color.body': 'Case', 'color.sector': 'Sector', 'color.knob': 'Knob', 'color.btn': 'Top buttons',
     'scheme.name': 'Scheme name', 'scheme.save': 'Save as new',
     'scheme.defaultName': 'My colours', 'scheme.delete': 'Delete',
@@ -269,6 +273,7 @@ const STRINGS = {
     'settings.title': 'Réglages',
     'sec.schemes': 'Palettes', 'sec.custom': 'Couleurs personnalisées', 'sec.appearance': 'Apparence',
     'sec.faceText': 'Texte du cadran', 'sec.alert': 'À la fin du compte à rebours', 'sec.language': 'Langue',
+    'sec.timeZone': 'Fuseau horaire', 'timeZone.system': 'Celui du système ({z})', 'timeZone.hint': 'Détermine le jour où une séance est enregistrée et les heures affichées',
     'color.body': 'Boîtier', 'color.sector': 'Secteur', 'color.knob': 'Bouton central', 'color.btn': 'Boutons du haut',
     'scheme.name': 'Nom de la palette', 'scheme.save': 'Enregistrer',
     'scheme.defaultName': 'Ma palette', 'scheme.delete': 'Supprimer',
@@ -315,6 +320,29 @@ function localeOf (lang) {
   return entry ? entry.locale : 'en'
 }
 
+// The calendar day a moment falls on, as YYYY-MM-DD (which is how Swedish writes
+// dates). Without a time zone, the system's own is used.
+function dayKey (ts, timeZone) {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: timeZone || undefined, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(ts)
+}
+
+function systemTimeZone () {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone
+}
+
+// "Asia/Hong_Kong" as "Asia/Hong Kong (GMT+8)"
+function timeZoneLabel (timeZone) {
+  const offset = new Intl.DateTimeFormat('en', { timeZone, timeZoneName: 'shortOffset' })
+    .formatToParts().find(p => p.type === 'timeZoneName').value
+  return `${timeZone.replace(/_/g, ' ')} (${offset})`
+}
+
+function timeZones () {
+  return [...new Set(['UTC', ...Intl.supportedValuesOf('timeZone')])]
+}
+
 // Map a system locale such as "zh-Hant-TW" or "fr-CA" onto one of our four.
 function detectLang (systemLocale) {
   const s = String(systemLocale || '')
@@ -333,5 +361,5 @@ function applyDom (root, lang) {
   root.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(lang, el.dataset.i18nTitle) })
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { LANGS, STRINGS, t, localeOf, detectLang, applyDom }
-if (typeof window !== 'undefined') Object.assign(window, { LANGS, t, localeOf, detectLang, applyDom })
+if (typeof module !== 'undefined' && module.exports) module.exports = { LANGS, STRINGS, t, localeOf, dayKey, systemTimeZone, timeZoneLabel, timeZones, detectLang, applyDom }
+if (typeof window !== 'undefined') Object.assign(window, { LANGS, t, localeOf, dayKey, systemTimeZone, timeZoneLabel, timeZones, detectLang, applyDom })

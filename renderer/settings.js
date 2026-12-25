@@ -175,6 +175,15 @@ function buildLangOptions () {
 }
 buildLangOptions()
 
+$('time-zone').addEventListener('change', e => api.setSettings({ timeZone: e.target.value || null }))
+
+// The first option follows the system; apply() words it in the current language.
+function buildTimeZoneOptions () {
+  $('time-zone').innerHTML = '<option value=""></option>' + window.timeZones()
+    .map(z => `<option value="${z}">${window.timeZoneLabel(z)}</option>`).join('')
+}
+buildTimeZoneOptions()
+
 // ---------------------------------------------------------------- sync
 let lastSchemeId = null
 
@@ -183,6 +192,9 @@ function apply (s) {
   window.applyDom(document, s.lang)
   document.title = L('win.settings')
   $('lang').value = s.lang
+  $('time-zone').options[0].textContent = L('timeZone.system',
+    { z: window.systemTimeZone().replace(/_/g, ' ') })
+  $('time-zone').value = s.timeZone || ''
   const active = window.findScheme(s.schemeId, s.customSchemes)
   // Only reload the pickers when the selected scheme actually changed. Doing it
   // on every settings change would wipe an in-progress edit the moment the size

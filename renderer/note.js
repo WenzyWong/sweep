@@ -30,7 +30,7 @@ function render () {
   window.applyDom(document, settings.lang)
   document.title = L('win.note')
   const time = new Intl.DateTimeFormat(window.localeOf(settings.lang),
-    { hour: '2-digit', minute: '2-digit' }).format(new Date(target.t))
+    { hour: '2-digit', minute: '2-digit', timeZone: settings.timeZone || undefined }).format(new Date(target.t))
   $('heading').textContent = `${time}  ·  ${L('unit.min', { m: target.m })}`
   renderChips()
 }

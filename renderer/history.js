@@ -11,7 +11,7 @@ let liveTick = null
 
 function pad (n) { return String(n).padStart(2, '0') }
 function keyOf (d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` }
-function todayKey () { return keyOf(new Date()) }
+function todayKey () { return window.dayKey(Date.now(), settings && settings.timeZone) }
 
 function shiftDay (key, days) {
   const [y, m, d] = key.split('-').map(Number)
@@ -29,7 +29,9 @@ function prettyDate (key) {
 
 function clockTime (ts) {
   const locale = window.localeOf(settings ? settings.lang : 'en')
-  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(new Date(ts))
+  return new Intl.DateTimeFormat(locale, {
+    hour: '2-digit', minute: '2-digit', timeZone: (settings && settings.timeZone) || undefined
+  }).format(new Date(ts))
 }
 
 function esc (text) {
@@ -116,8 +118,9 @@ function render () {
 }
 
 function renderHeat (color) {
+  const today = todayKey()
   const days = []
-  for (let i = 29; i >= 0; i--) days.push(shiftDay(todayKey(), -i))
+  for (let i = 29; i >= 0; i--) days.push(shiftDay(today, -i))
   const totals = days.map(k => (history[k] || []).reduce((sum, s) => sum + s.m, 0))
   const peak = Math.max(60, ...totals)
 
@@ -125,7 +128,7 @@ function renderHeat (color) {
     const mins = totals[i]
     const strength = mins ? 0.18 + 0.82 * Math.min(1, mins / peak) : 0
     const bg = mins ? `background:color-mix(in srgb, ${color} ${Math.round(strength * 100)}%, transparent)` : ''
-    const classes = ['cell', k === todayKey() ? 'today' : '', k === selected ? 'sel' : ''].join(' ')
+    const classes = ['cell', k === today ? 'today' : '', k === selected ? 'sel' : ''].join(' ')
     return `<div class="${classes}" data-key="${k}" style="${bg}" title="${k}　${L('unit.min', { m: mins })}"></div>`
   }).join('')
 }
@@ -176,11 +179,19 @@ function setLive (s) {
 
 api.onHistoryChanged(h => { history = h; render(); renderNotes() })
 api.onTimerLive(setLive)
-api.onSettingsChanged(s => { settings = s; render(); renderNotes() })
+api.onSettingsChanged(s => {
+  const wasToday = selected === todayKey()
+  settings = s
+  // a new time zone can move today; stay on it, and never past it
+  if (wasToday || selected > todayKey()) selected = todayKey()
+  render()
+  renderNotes()
+})
 
 Promise.all([api.getHistory(), api.getSettings(), api.getTimerState()]).then(([h, s, run]) => {
   history = h
   settings = s
+  selected = todayKey()
   setLive(run)
   renderNotes()
 })

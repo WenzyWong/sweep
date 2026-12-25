@@ -18,6 +18,7 @@ a colour sector sweeps back to zero, and the face flashes when time is up.
 - Adjustable opacity, set separately for running and idle; hovering always brings it back to solid
 - Buttons click, reset sweeps, and a soft note marks the end
 - Traditional Chinese, Simplified Chinese, Japanese, English and French, picked up from the system locale on first launch
+- The time zone follows the system by default; when travelling, another can be picked in the right-click menu or Settings, and the day and times of logged runs go by it
 
 ## Installing
 
@@ -56,7 +57,7 @@ npm start
 | Start / pause | Click the centre knob, or the bar button on top |
 | Reset | Click the round button on top; in bare-dial mode, double-click the centre knob |
 | Move it | Drag the case or the dial's outer ring, or ⌘/Ctrl-drag anywhere |
-| Everything else | Right-click: mode, size, colours, language, history, settings, quit |
+| Everything else | Right-click: mode, size, colours, language, time zone, history, settings, quit |
 | Move to the menu bar | Right-click → **Move to menu bar**, or tick it under Appearance in Settings |
 | End early and log | Hold the long button on top; in bare-dial mode, hold the centre knob; in the menu bar, choose **End and log** |
 | In the menu bar | Click the dial for the menu: start / pause, end and log, reset, set time, show time left. Double-click to float it again |

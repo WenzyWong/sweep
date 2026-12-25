@@ -18,6 +18,7 @@ un secteur coloré revient vers zéro, et le cadran clignote quand le temps est 
 - Opacité réglable séparément pendant une séance et au repos ; le survol la ramène toujours à l'opacité pleine
 - Les boutons cliquent, la remise à zéro balaie, et une note douce marque la fin
 - Chinois traditionnel, chinois simplifié, japonais, anglais et français, choisis d'après la langue du système au premier lancement
+- Le fuseau horaire suit celui du système par défaut ; en voyage, un autre peut être choisi dans le menu du clic droit ou les réglages, et le jour et l’heure des séances en tiennent compte
 
 ## Installation
 
@@ -56,7 +57,7 @@ npm start
 | Démarrer / pause | Cliquez sur le bouton central, ou sur la barre en haut |
 | Remettre à zéro | Cliquez sur le bouton rond en haut ; en mode cadran seul, double-cliquez sur le bouton central |
 | Déplacer | Faites glisser le boîtier ou la couronne graduée, ou ⌘/Ctrl-glissez n'importe où |
-| Tout le reste | Clic droit : mode, taille, couleurs, langue, historique, réglages, quitter |
+| Tout le reste | Clic droit : mode, taille, couleurs, langue, fuseau horaire, historique, réglages, quitter |
 | Barre des menus | Clic droit → « Placer dans la barre des menus », ou cochez l'option dans Apparence des réglages |
 | Terminer plus tôt et enregistrer | Maintenez le bouton long du dessus ; en mode cadran seul, maintenez le bouton central ; dans la barre des menus, choisissez **Terminer et enregistrer** |
 | Depuis la barre des menus | Cliquez sur le cadran pour le menu : démarrer / pause, terminer et enregistrer, remise à zéro, durée, temps restant. Double-cliquez pour le remettre sur le bureau |

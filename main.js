@@ -3,7 +3,7 @@ const path = require('path')
 const fs = require('fs')
 
 const IS_MAC = process.platform === 'darwin'
-const { LANGS, t, detectLang } = require('./renderer/i18n.js')
+const { LANGS, t, dayKey, systemTimeZone, timeZoneLabel, timeZones, detectLang } = require('./renderer/i18n.js')
 
 // ---------------------------------------------------------------- constants
 const PAD = 18          // transparent margin around the body, room for CSS shadow
@@ -13,6 +13,7 @@ const SIZE_PRESETS = { small: 140, medium: 200, large: 280, xlarge: 380 }
 
 const DEFAULTS = {
   lang: null,              // resolved from the system locale on first launch
+  timeZone: null,          // IANA name, or null to follow the system
   mode: 'full',            // 'full' | 'dial'
   sizeUnit: 200,
   schemeId: 'blush',
@@ -369,9 +370,7 @@ ipcMain.on('notify', (_e, { minutes }) => {
 
 // ---------------------------------------------------------------- history
 function dateKey (ts) {
-  const d = new Date(ts)
-  const p = n => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+  return dayKey(ts, settings.timeZone)
 }
 
 ipcMain.handle('history:add', (_e, { minutes, partial }) => {
@@ -443,6 +442,33 @@ function languageMenu () {
   }))
 }
 
+// The system's zone and the chosen one come first, then every zone by region.
+// Checkboxes, because a radio group with nothing chosen gets its first item ticked.
+function timeZoneMenu () {
+  const item = (timeZone, label) => ({
+    label,
+    type: 'checkbox',
+    checked: (settings.timeZone || null) === timeZone,
+    click: () => {
+      settings.timeZone = timeZone
+      persistSettings()
+      broadcast('settings:changed', settings)
+    }
+  })
+  const regions = {}
+  const top = [item(null, t(settings.lang, 'timeZone.system', { z: systemTimeZone().replace(/_/g, ' ') }))]
+  if (settings.timeZone && settings.timeZone !== 'UTC') {
+    top.push(item(settings.timeZone, timeZoneLabel(settings.timeZone)))
+  }
+  for (const z of timeZones()) {
+    const [region, ...city] = z.split('/')
+    if (!city.length) top.push(item(z, z))
+    else (regions[region] ||= []).push(item(z, timeZoneLabel(z).slice(region.length + 1)))
+  }
+  return [...top, { type: 'separator' },
+    ...Object.keys(regions).sort().map(label => ({ label, submenu: regions[label] }))]
+}
+
 // A colourway being edited in the settings window, shown on the dial without
 // being saved. Null puts the real scheme back.
 function broadcastPreview (scheme) {
@@ -481,6 +507,7 @@ ipcMain.on('menu:show', () => {
     },
     { label: L('menu.colors'), submenu: schemeMenu() },
     { label: L('menu.language'), submenu: languageMenu() },
+    { label: L('sec.timeZone'), submenu: timeZoneMenu() },
     { type: 'separator' },
     { label: L('menu.history'), click: openHistory },
     { label: L('menu.settings'), accelerator: 'CommandOrControl+,', click: openSettings },
