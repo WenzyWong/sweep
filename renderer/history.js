@@ -133,40 +133,42 @@ function renderHeat (color) {
   }).join('')
 }
 
-// Every note there is, newest first, under the day it belongs to. Kept out of
-// render(), which runs once a second while a countdown is going.
+// The selected day's notes, newest first. Kept out of render(), which runs once
+// a second while a countdown is going.
 function renderNotes () {
   if (!settings) return
-  const html = Object.keys(history).sort().reverse().map(key => {
-    const noted = history[key].filter(s => s.n && s.n.length).reverse()
-    if (!noted.length) return ''
-    return `<h3>${prettyDate(key)}</h3>` + noted.map(s => `
-      <button class="note" data-key="${key}" data-t="${s.t}">
-        <span class="when">${clockTime(s.t)}　${L('unit.min', { m: s.m })}</span>
-        <span class="tasks">${s.n.map(task => `<span>${esc(task)}</span>`).join('')}</span>
-      </button>`).join('')
-  }).join('')
-  $('notes').innerHTML = html
-  $('notes-empty').hidden = !!html
+  const noted = (history[selected] || []).filter(s => s.n && s.n.length).reverse()
+  $('notes').innerHTML = noted.map(s => `
+    <button class="note" data-t="${s.t}">
+      <span class="when">${clockTime(s.t)}　${L('unit.min', { m: s.m })}</span>
+      <span class="tasks">${s.n.map(task => `<span>${esc(task)}</span>`).join('')}</span>
+    </button>`).join('')
+  $('notes-empty').hidden = noted.length > 0
+}
+
+function select (key) {
+  selected = key
+  render()
+  renderNotes()
 }
 
 $('notes').addEventListener('click', e => {
   const row = e.target.closest('.note')
-  if (row) api.openNote(row.dataset.key, Number(row.dataset.t))
+  if (row) api.openNote(selected, Number(row.dataset.t))
 })
 $('rings').addEventListener('click', e => {
   const ring = e.target.closest('.ring[data-t]')
   if (ring) api.openNote(selected, Number(ring.dataset.t))
 })
 
-$('prev').addEventListener('click', () => { selected = shiftDay(selected, -1); render() })
+$('prev').addEventListener('click', () => select(shiftDay(selected, -1)))
 $('next').addEventListener('click', () => {
-  if (selected < todayKey()) { selected = shiftDay(selected, 1); render() }
+  if (selected < todayKey()) select(shiftDay(selected, 1))
 })
-$('today').addEventListener('click', () => { selected = todayKey(); render() })
+$('today').addEventListener('click', () => select(todayKey()))
 $('heat').addEventListener('click', e => {
   const cell = e.target.closest('.cell')
-  if (cell) { selected = cell.dataset.key; render() }
+  if (cell) select(cell.dataset.key)
 })
 
 // A paused run does not move, so only a running one needs redrawing each second.

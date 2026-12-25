@@ -181,8 +181,6 @@ button:disabled { opacity: .45; cursor: default; }
 
 .ring[data-t] { cursor: pointer; }
 
-#notes h3 { font-size: 12px; font-weight: 600; margin: 14px 0 4px; }
-#notes h3:first-child { margin-top: 0; }
 .note {
   display: flex; gap: 12px; align-items: baseline;
   width: 100%;

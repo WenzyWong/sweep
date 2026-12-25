@@ -62,7 +62,7 @@ const STRINGS = {
     'empty.1': '這天還沒有完成的倒數。', 'empty.2': '走完一輪就會在這裡留下一枚圓環。',
     'live': '進行中　·　已走 {t}', 'live.paused': '已暫停　·　已走 {t}', 'partial': '提前結束',
     'heat.title': '近 30 天',
-    'notes.title': '筆記', 'notes.empty': '還沒有筆記。點一下圓環就能為那一輪補上。',
+    'notes.title': '筆記', 'notes.empty': '這一天沒有筆記。點一下圓環就能為那一輪補上。',
     'note.placeholder': '做了什麼？按 Enter 加入', 'note.skip': '略過', 'note.save': '儲存',
     'unit.min': '{m} 分鐘'
   },
@@ -121,7 +121,7 @@ const STRINGS = {
     'empty.1': '这天还没有完成的倒计时。', 'empty.2': '走完一轮就会在这里留下一枚圆环。',
     'live': '进行中　·　已走 {t}', 'live.paused': '已暂停　·　已走 {t}', 'partial': '提前结束',
     'heat.title': '近 30 天',
-    'notes.title': '笔记', 'notes.empty': '还没有笔记。点一下圆环就能为那一轮补上。',
+    'notes.title': '笔记', 'notes.empty': '这一天没有笔记。点一下圆环就能为那一轮补上。',
     'note.placeholder': '做了什么？按 Enter 添加', 'note.skip': '跳过', 'note.save': '保存',
     'unit.min': '{m} 分钟'
   },
@@ -180,7 +180,7 @@ const STRINGS = {
     'empty.1': 'この日はまだ完了したカウントダウンがありません。', 'empty.2': '一巡すると、ここにリングが残ります。',
     'live': '計測中　·　経過 {t}', 'live.paused': '一時停止中　·　経過 {t}', 'partial': '途中で終了',
     'heat.title': '直近 30 日',
-    'notes.title': 'メモ', 'notes.empty': 'メモはまだありません。リングをクリックすると、その回にメモを付けられます。',
+    'notes.title': 'メモ', 'notes.empty': 'この日のメモはありません。リングをクリックすると、その回にメモを付けられます。',
     'note.placeholder': '何をしましたか？ Enter で追加', 'note.skip': 'スキップ', 'note.save': '保存',
     'unit.min': '{m} 分'
   },
@@ -240,7 +240,7 @@ const STRINGS = {
     'empty.1': 'No finished countdowns on this day.', 'empty.2': 'Complete one and a ring appears here.',
     'live': 'In progress  ·  {t} so far', 'live.paused': 'Paused  ·  {t} so far', 'partial': 'ended early',
     'heat.title': 'Last 30 days',
-    'notes.title': 'Notes', 'notes.empty': 'No notes yet. Click a ring to add one to that session.',
+    'notes.title': 'Notes', 'notes.empty': 'No notes for this day. Click a ring to add one to that session.',
     'note.placeholder': 'What did you do? Enter adds it', 'note.skip': 'Skip', 'note.save': 'Save',
     'unit.min': '{m} min'
   },
@@ -300,7 +300,7 @@ const STRINGS = {
     'empty.1': 'Aucun compte à rebours terminé ce jour-là.', 'empty.2': 'Terminez-en un et un anneau apparaîtra ici.',
     'live': 'En cours  ·  {t} écoulées', 'live.paused': 'En pause  ·  {t} écoulées', 'partial': 'terminée plus tôt',
     'heat.title': '30 derniers jours',
-    'notes.title': 'Notes', 'notes.empty': 'Aucune note. Cliquez sur un anneau pour annoter cette séance.',
+    'notes.title': 'Notes', 'notes.empty': 'Aucune note ce jour-là. Cliquez sur un anneau pour annoter cette séance.',
     'note.placeholder': 'Qu’avez-vous fait ? Entrée pour ajouter', 'note.skip': 'Passer', 'note.save': 'Enregistrer',
     'unit.min': '{m} min'
   }
